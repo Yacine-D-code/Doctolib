@@ -1,0 +1,23 @@
+<h1 class="fw-bold mb-4">📅 Mes Rendez-vous</h1>
+
+<% if @appointments.empty? %>
+  <div class="alert alert-info">
+    Aucun rendez-vous pour le moment.
+  </div>
+<% else %>
+  <div class="row g-3">
+    <% @appointments.each do |rdv| %>
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="fw-bold">👤 <%= rdv.user.name %></h5>
+            <p class="text-muted mb-1">📅 <%= rdv.date.strftime("%d/%m/%Y à %Hh%M") %></p>
+            <p class="mb-1">🩺 <%= rdv.motif %></p>
+            <p class="mb-2">🎂 <%= rdv.age %> ans</p>
+            <%= link_to "Voir détails", appointment_path(rdv), class: "btn btn-outline-primary btn-sm" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

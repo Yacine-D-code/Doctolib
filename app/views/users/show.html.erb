@@ -1,0 +1,17 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow">
+      <div class="card-body text-center p-5">
+        <div class="display-1 mb-3">👨‍⚕️</div>
+        <h2 class="fw-bold"><%= @doctor.name %></h2>
+        <span class="badge bg-primary fs-6 mb-3"><%= @doctor.specialty %></span>
+        <hr>
+        <p>📞 <%= @doctor.phone %></p>
+        <p>💶 <strong><%= @doctor.price %>€</strong> la consultation</p>
+        <hr>
+        <%= link_to "Prendre RDV", new_user_appointment_path(@doctor), class: "btn btn-success btn-lg w-100" %>
+        <%= link_to "Retour", root_path, class: "btn btn-outline-secondary w-100 mt-2" %>
+      </div>
+    </div>
+  </div>
+</div>
